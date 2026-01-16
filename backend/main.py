@@ -91,7 +91,7 @@ async def callback(request: Request):
     except Exception as e:
         print(e)
         raise HTTPException(status_code=400, detail=str(e))
-    if len({"1312688294097588258","1363341339424723025"} & {guild["id"] for guild in user.guilds})>0:
+    if len(ALLOW_GUILD & {guild["id"] for guild in user.guilds})>0:
         raise HTTPException(status_code=401)
     user_data = {
         "discord_id": user.id,
